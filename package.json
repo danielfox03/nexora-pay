@@ -25,6 +25,7 @@
   "type": "module",
   "dependencies": {
     "@solana/web3.js": "^3.2.1",
-    "base64-js": "^1.5.1"
+    "base64-js": "^1.5.1",
+    "bs58": "^6.0.0"
   }
 }
