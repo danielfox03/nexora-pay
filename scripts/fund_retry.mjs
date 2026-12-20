@@ -12,10 +12,11 @@ if (!key) { console.log('NO KEY'); process.exit(1); }
 console.log(`fund_retry: wallet=${WALLET} max=${MAX_MIN}min key=${key.slice(0, 14)}…`);
 
 async function airdrop() {
-  const r = await fetch(`https://solana-devnet.g.alchemy.com/v2/${key}/requestAirdrop`, {
+  // requestAirdrop is a JSON-RPC method on the devnet RPC endpoint (Alchemy docs).
+  const r = await fetch(`https://solana-devnet.g.alchemy.com/v2/${key}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ publicKey: WALLET }),
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'requestAirdrop', params: [WALLET, 1000000000] }),
   });
   const t = await r.text();
   return { status: r.status, text: t.slice(0, 400) };
@@ -47,7 +48,7 @@ for (;;) {
   } else {
     last403 = false;
     console.log(`airdrop -> ${a?.status} ${a?.text || 'ERR'} | balance SOL: ${bal}`);
-    if (a && a.status === 200 && /signature/i.test(a.text)) {
+    if (a && a.status === 200 && /"result":"[1-9A-HJ-NP-Za-km-z]{20,}/.test(a.text)) {
       console.log('AIRDROP_REQUESTED — waiting for it to land…');
       for (let i = 0; i < 30; i++) {
         await sleep(10_000);

@@ -4,3 +4,9 @@ node_modules/
 data/
 *.log
 .DS_Store
+# one-off devnet funding probes (debug helpers, not part of the product)
+scripts/faucet_*.mjs
+scripts/probe_*.js
+scripts/pow_*.js
+scripts/fund_rpc_sweep.mjs
+scripts/fund_alchemy.mjs
