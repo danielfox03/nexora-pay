@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexora Pay — Stablecoin Payments &amp; Invoicing</title>
+  <meta name="description" content="Nexora Pay: stablecoin payments & invoicing with auditable multi-hop routing on Solana. Powered by MultiHopper." />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8e500'/%3E%3Cpath d='M9 23V9l14 14V9' stroke='%23111' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo">N</span>
+        <div>
+          <div class="brand-name">Nexora Pay</div>
+          <div class="brand-sub">Stablecoin payments · Multi-hop routed</div>
+        </div>
+      </div>
+      <div class="top-status" id="topStatus">checking…</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Send stablecoins.<br />We route, you settle.</h1>
+      <p>
+        Nexora Pay creates fee-quoted, auditable stablecoin transfers over
+        MultiHopper's multi-hop Solana network. Non-custodial: your keys sign
+        every transaction.
+      </p>
+      <div class="hero-badges">
+        <span>USDC · USDT · wSOL</span>
+        <span>Non-custodial signing</span>
+        <span>Webhook lifecycle</span>
+        <span>Idempotent by externalId</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Create a payment / invoice</h2>
+      <form id="invoiceForm">
+        <div class="grid2">
+          <label>
+            <span>Token</span>
+            <select name="token">
+              <option value="USDC">USDC (6 decimals)</option>
+              <option value="USDT">USDT (6 decimals)</option>
+              <option value="SOL">wSOL (9 decimals)</option>
+            </select>
+          </label>
+          <label>
+            <span>Amount</span>
+            <input name="amount" type="number" step="any" min="0.0001" placeholder="0.05" required />
+          </label>
+          <label>
+            <span>Recipient wallet (base58)</span>
+            <input name="recipient" placeholder="e.g. CUTh6RLw…" required />
+          </label>
+          <label>
+            <span>Note (optional)</span>
+            <input name="note" placeholder="Invoice #123" />
+          </label>
+        </div>
+        <div id="estimateBox" class="estimate hidden"></div>
+        <div class="row">
+          <button type="submit" id="createBtn">Create payment</button>
+          <button type="button" id="fundBtn" class="secondary" disabled>Fund &amp; route</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Status</h2>
+      <div id="invoiceStatus" class="status-box">No payment yet.</div>
+      <ol id="eventLog" class="event-log"></ol>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span id="envBadge"></span>
+        <span class="muted">Powered by MultiHopper</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "nexora-pay",
+  "version": "1.0.0",
+  "description": "Stablecoin payments & invoicing on MultiHopper — private multi-hop routing for USDC/USDT on Solana.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "e2e:devnet": "node scripts/e2e_devnet.js",
+    "test:sign": "node scripts/test_sign.js",
+    "balances": "node scripts/check_balances.js",
+    "fund": "node scripts/fund_alchemy2.mjs"
+  },
+  "keywords": [
+    "solana",
+    "stablecoin",
+    "payments",
+    "usdc",
+    "usdt",
+    "multihopper",
+    "routing",
+    "invoicing"
+  ],
+  "author": "Nexora Pay",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1",
+    "base64-js": "^1.5.1"
+  }
+}
