@@ -35,7 +35,7 @@ async function main() {
   log(`wallet: ${wallet.publicKey.toString()}`);
 
   const conn = new Connection(config.rpcUrl, 'confirmed');
-  const bal = await conn.getBalance(wallet.publicKey);
+  const bal = Number(await conn.getBalance(wallet.publicKey));
   log(`wallet SOL balance: ${bal / 1e9}`);
   if (bal < 2000000) {
     log('WARN: balance < 0.002 SOL — funding tx may fail (need rent + fees)');
