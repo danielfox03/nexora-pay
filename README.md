@@ -67,7 +67,7 @@ Open <http://localhost:8901> — create a USDC invoice, fund it, watch the hop f
 npm test
 ```
 
-16 unit tests (Node's built-in `node:test`, zero new dependencies): base58 codec
+19 unit tests (Node's built-in `node:test`, zero new dependencies): base58 codec
 (cross-checked against the independent `bs58` package), wallet secret layouts
 (64-byte `[seed|pubkey]` and 65-byte `[seed|x|flag]`), webhook HMAC signature
 verification, and prepared-tx bundle extraction (both payload shapes from the
@@ -78,6 +78,10 @@ MultiHopper docs, plus null-safety).
 | Script | Purpose |
 |---|---|
 | `scripts/e2e_devnet.js` | full devnet E2E: quote → create → prepare → sign → ordered broadcast → confirm |
+| `scripts/mainnet_volume.js` | mainnet qualifying-volume runner: N transfers via the production API |
+| `scripts/mh_signup.js` | MultiHopper Solana-wallet registration (login → startSignup → sign → confirmRegistration) |
+| `scripts/mh_signup_evm.js` | MultiHopper EVM registration via SIWE login (`auth.verifyEvmSignature` + `integrations.signupEvm`) |
+| `scripts/mh_get_keys.js` | retrieve live/test API keys for an existing integration (`integrations.me` + `createApiKey`) |
 | `scripts/test_sign.js` | wallet signing self-test (sign + verify roundtrip) |
 | `scripts/check_balances.js` | devnet balance check for configured wallets |
 | `scripts/gen_wallet.js` | generate a new wallet (base58 secret + pubkey) |

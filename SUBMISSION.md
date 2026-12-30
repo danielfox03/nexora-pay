@@ -1,7 +1,7 @@
 # Superteam Earn — MultiHopper Build & Route Challenge — submission draft
 
 > Status: DRAFT — ready to paste into the Superteam Earn form.
-> Repo: https://github.com/danielfox03/nexora-pay (public, branch `main`, HEAD 2a6a60f)
+> Repo: https://github.com/danielfox03/nexora-pay (public, branch `main`)
 
 ## Short description (form field: "What are you building?")
 
@@ -76,7 +76,6 @@ Why we should be picked:
 - Repository: https://github.com/danielfox03/nexora-pay (public)
 - Demo: https://nexa-demo-nexora.oleksandrvovchek03.workers.dev (live; devnet mode, demo flow)
 - Demo video script: DEMO_VIDEO_SCRIPT.md in repo (record against live URLs above)
-- Registered integration: MultiHopper devnet integration id 1456 (active), webhook id 697 (active)
 - Registered integrations: MultiHopper devnet integration id 1456 (active), webhook id 697 (active);
   MultiHopper mainnet integration id 242 (active, EVM-registered, live key verified)
 - Transaction evidence: MultiHopper transfer id 2166 (support bundle NKHQ-2166-3737) + devnet
@@ -97,6 +96,7 @@ Why we should be picked:
 
 ## Wallet (payout)
 
-Confirmed by owner 31.12: CRGcEzcfEynqR4o5JDA5SnVsfNzKXgr1dQzqw18p11Fx
-(valid Solana address, Superteam pays USDC on Solana).
-Paste into the Superteam form payment fields only — never in public text.
+Owner-confirmed Solana address (31.12): `<OWNER_PAYOUT_ADDRESS>` — valid Solana
+address; Superteam pays USDC on Solana. Full value kept outside the repo
+(`tools/nexora-pay_MultiHopper_key.txt`); paste into the Superteam form payment
+fields only — never in public text.

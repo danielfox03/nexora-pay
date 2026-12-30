@@ -1,8 +1,8 @@
-// Mainnet qualifying-volume runner: N transfers через MultiHopper production API.
+// Mainnet qualifying-volume runner: N transfers via the MultiHopper production API.
 // Env: MULTIHOPPER_BASE_URL=https://multihopper.com/api/v1, MULTIHOPPER_API_KEY=mh_live_...,
 //      SOLANA_RPC_URL=https://api.mainnet-beta.solana.com, NEXORA_WALLET_SECRET_B58=...
 //      NEXORA_MH_RUNS (default 10), NEXORA_AMOUNT_TOKENS (default 100), NEXORA_TOKEN=USDC
-// Recipients: hop-library wallets (не circular), fallback NEXORA_RECIPIENT (через запятую).
+// Recipients: hop-library wallets (non-circular), fallback NEXORA_RECIPIENT (comma-separated).
 import { mh } from '../lib/mh.js';
 import { loadWallet } from '../lib/wallet.js';
 import { runTransferFlow } from '../lib/flow.js';
