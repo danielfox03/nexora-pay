@@ -1,7 +1,6 @@
 // Nexora Pay — stablecoin payments & invoicing on MultiHopper.
 // Zero-framework HTTP server (Node ESM). See README.md.
 import http from 'node:http';
-import { createHmac, timingSafeEqual } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +8,7 @@ import config from './lib/config.js';
 import { mh } from './lib/mh.js';
 import { loadWallet, walletAddress } from './lib/wallet.js';
 import { runTransferFlow, runDemoFlow } from './lib/flow.js';
+import { verifyWebhookSignature } from './lib/webhook.js';
 import { load, createInvoice, getInvoice, listInvoices, updateInvoice, pushEvent } from './lib/store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,14 +62,7 @@ async function readJson(req) {
 }
 
 // ---------- webhook HMAC (per official MultiHopper docs) ----------
-function verifyWebhookSignature(payload, signature, secret) {
-  if (!signature || !secret) return false;
-  const expected = createHmac('sha256', secret).update(payload).digest('hex');
-  const a = Buffer.from(String(signature));
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
+// verifyWebhookSignature lives in lib/webhook.js (unit-tested).
 
 // ---------- demo lifecycle simulator ----------
 const hopTokens = ['USDC', 'USDT', 'SOL'];
