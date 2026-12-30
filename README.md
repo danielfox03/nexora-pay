@@ -80,8 +80,6 @@ MultiHopper docs, plus null-safety).
 | `scripts/e2e_devnet.js` | full devnet E2E: quote → create → prepare → sign → ordered broadcast → confirm |
 | `scripts/test_sign.js` | wallet signing self-test (sign + verify roundtrip) |
 | `scripts/check_balances.js` | devnet balance check for configured wallets |
-| `scripts/fund_alchemy2.mjs` | devnet SOL airdrop via Alchemy `requestAirdrop` (network must be enabled) |
-| `scripts/fund_retry.mjs` | poll Alchemy airdrop until the network is enabled, then verify balance |
 | `scripts/gen_wallet.js` | generate a new wallet (base58 secret + pubkey) |
 
 ## Architecture

@@ -24,6 +24,10 @@ const STABLE_PRICE_USD = {
 const priceOverrideFor = (mint, explicit) =>
   explicit ?? STABLE_PRICE_USD[mint];
 
+// Input validation helpers (reject garbage before it reaches MultiHopper).
+const isRawAmount = (v) => /^\d{1,30}$/.test(String(v ?? ''));
+const isSolanaAddr = (v) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(v ?? ''));
+
 load();
 
 // ---------- helpers ----------
@@ -141,6 +145,7 @@ const server = http.createServer(async (req, res) => {
     if (method === 'POST' && p === '/api/estimate') {
       const b = await readJson(req);
       if (!b.tokenMint || !b.amountRaw) return json(res, 400, { error: 'tokenMint and amountRaw are required' });
+      if (!isRawAmount(b.amountRaw)) return json(res, 400, { error: 'amountRaw must be an integer (raw token units)' });
       if (config.demo) {
         const amount = Number(b.amountRaw) / Math.pow(10, Number(b.tokenDecimals ?? 6));
         const feeUsd = Math.max(0.35, amount * 0.0005);
@@ -168,10 +173,13 @@ const server = http.createServer(async (req, res) => {
       const need = ['tokenMint', 'amountRaw', 'amountTokens', 'recipientWallet'];
       const missing = need.filter((k) => !b[k]);
       if (missing.length) return json(res, 400, { error: 'missing fields: ' + missing.join(', ') });
+      if (!isRawAmount(b.amountRaw)) return json(res, 400, { error: 'amountRaw must be an integer (raw token units)' });
+      if (!isSolanaAddr(b.recipientWallet)) return json(res, 400, { error: 'recipientWallet is not a valid base58 Solana address' });
 
       const wallet = config.demo ? null : await loadWallet();
       const sourceOwner = b.sourceOwner || (wallet ? wallet.publicKey.toString() : config.walletPub);
       if (!sourceOwner) return json(res, 400, { error: 'no sourceOwner and no wallet configured' });
+      if (!isSolanaAddr(sourceOwner)) return json(res, 400, { error: 'sourceOwner is not a valid base58 Solana address' });
 
       const inv = createInvoice({
         tokenMint: b.tokenMint,
@@ -240,7 +248,9 @@ const server = http.createServer(async (req, res) => {
     if (method === 'POST' && mFund) {
       const inv = getInvoice(mFund[1]);
       if (!inv) return json(res, 404, { error: 'invoice not found' });
-      if (inv.status === 'funded' || inv.status === 'processing' || inv.status === 'completed') {
+      // 'funding' is rejected too: two concurrent /fund calls would otherwise
+      // both pass the check below and double-broadcast the same transfer.
+      if (['funded', 'processing', 'completed', 'funding'].includes(inv.status)) {
         return json(res, 409, { error: 'invoice already ' + inv.status });
       }
       updateInvoice(inv.id, { status: 'funding' });
@@ -297,10 +307,19 @@ const server = http.createServer(async (req, res) => {
     if (method === 'POST' && p === '/api/webhook') {
       const raw = await readBody(req);
       const headerSig = req.headers['x-multihopper-signature'];
-      const secret = config.webhookSecret || process.env.NEXORA_WEBHOOK_SECRET || '';
+      const secret = config.webhookSecret;
       let verified = null;
       if (secret) {
         verified = verifyWebhookSignature(raw, headerSig, secret);
+        if (!verified) {
+          // Never mutate invoice state on an unverified payload — otherwise
+          // anyone who knows an invoice id could forge transfer.completed.
+          console.warn('[webhook] rejected: bad or missing signature');
+          return json(res, 401, { ok: false, error: 'invalid signature' });
+        }
+      } else {
+        // No secret configured (local dev): accept, but say so in the log.
+        console.warn('[webhook] NEXORA_WEBHOOK_SECRET not set — accepting unsigned payloads');
       }
       let payload = {};
       try {
@@ -355,7 +374,9 @@ const server = http.createServer(async (req, res) => {
     if (method === 'GET') {
       let rel = p === '/' ? '/index.html' : p;
       const fp = path.normalize(path.join(publicDir, rel));
-      const isFile = fp.startsWith(publicDir) && existsSync(fp);
+      // Boundary-aware check: publicDir + separator, so a sibling like
+      // "<publicDir>X" can never pass startsWith().
+      const isFile = fp.startsWith(publicDir + path.sep) && existsSync(fp);
       if (isFile) {
         const ext = path.extname(fp).toLowerCase();
         const types = {

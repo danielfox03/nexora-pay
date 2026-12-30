@@ -8,8 +8,7 @@
     "test": "node --test",
     "e2e:devnet": "node scripts/e2e_devnet.js",
     "test:sign": "node scripts/test_sign.js",
-    "balances": "node scripts/check_balances.js",
-    "fund": "node scripts/fund_alchemy2.mjs"
+    "balances": "node scripts/check_balances.js"
   },
   "keywords": [
     "solana",
