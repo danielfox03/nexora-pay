@@ -223,8 +223,9 @@ const server = http.createServer(async (req, res) => {
             hops: b.hops,
             arrivalSeconds: b.arrivalSeconds,
             externalId: inv.id,
+            tokenPriceUsd: priceOverrideFor(b.tokenMint, b.tokenPriceUsd),
           });
-          pushEvent(inv.id, 'transfer.quote_created', transfer);
+          pushEvent(inv.id, 'transfer.created', transfer);
         } catch (e) {
           pushEvent(inv.id, 'nexora.create_error', e.message);
           updateInvoice(inv.id, { status: 'failed' });
