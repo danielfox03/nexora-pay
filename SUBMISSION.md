@@ -1,7 +1,7 @@
 # Superteam Earn — MultiHopper Build & Route Challenge — submission draft
 
 > Status: DRAFT — ready to paste into the Superteam Earn form.
-> Repo: https://github.com/danielfox03/nexora-pay (public, commit 564af14)
+> Repo: https://github.com/danielfox03/nexora-pay (public, branch `main`, HEAD 2a6a60f)
 
 ## Short description (form field: "What are you building?")
 
@@ -54,7 +54,7 @@ Proof of progress:
   → completed; demo mode simulates signing & broadcast and is labelled as
   such in the invoice event log).
 - Wallet signing self-test green (sign + verify roundtrip on a real keypair).
-- Unit test suite: `npm test` — 16 tests, zero new dependencies
+- Unit test suite: `npm test` — 19 tests, zero new dependencies
   (base58 codec cross-checked against `bs58`, wallet 64/65-byte secret
   layouts, webhook HMAC verification, prepared-bundle extraction incl. a
   null-safety fix found by the tests).
@@ -65,7 +65,8 @@ Why we should be picked:
   quote call: ordered broadcast semantics, webhook verification, resumption,
   usage and fee data.
 - It is deployable on day one: `npm install && node server.js`.
-- We are committed to driving real mainnet volume: we have an operating
+- We are committed to driving real mainnet volume: a production `mh_live_` key is already
+  issued and verified on mainnet, we have an operating
   outreach engine (16+ warm business leads with delivered SEO audits, a
   Telegram channel publishing the offer) and Nexora Pay's invoice flow is the
   payment rail we will offer them for stablecoin settlement.
@@ -76,6 +77,8 @@ Why we should be picked:
 - Demo: https://nexa-demo-nexora.oleksandrvovchek03.workers.dev (live; devnet mode, demo flow)
 - Demo video script: DEMO_VIDEO_SCRIPT.md in repo (record against live URLs above)
 - Registered integration: MultiHopper devnet integration id 1456 (active), webhook id 697 (active)
+- Registered integrations: MultiHopper devnet integration id 1456 (active), webhook id 697 (active);
+  MultiHopper mainnet integration id 242 (active, EVM-registered, live key verified)
 - Transaction evidence: MultiHopper transfer id 2166 (support bundle NKHQ-2166-3737) + devnet
   tx signatures once the MH_091 devnet pool issue clears (attach at submission)
 
@@ -84,8 +87,13 @@ Why we should be picked:
 - Devnet integration active since 25.12; demo E2E green (invoice → fund → hop feed → completed).
 - Real devnet transfer in progress: MultiHopper transfer 2166 created via the full flow;
   broadcast blocked by a server-side devnet issue (MH_091), automated retry watcher running.
-- Production (mainnet) volume: 0 — mainnet onboarding is the committed next step
-  (outreach engine: 16+ warm business leads; invoice flow offered as settlement rail).
+- Production onboarding in progress: **live mainnet integration registered and a production
+  `mh_live_` key issued and verified** (GET /api/v1/usage → `isTestMode:false`). The key is
+  currently EVM-registered (works on EVM chains per MH_128); a Solana-wallet registration
+  (on-chain tx, ~0.003 SOL) is the next step to unlock Solana production volume. Question
+  sent to the sponsor on whether EVM-chain volume counts toward qualifying volume.
+- Production (mainnet) volume: 0 — outreach engine ready (16+ warm business leads; invoice
+  flow offered as settlement rail); volume driven by our own outreach per sponsor guidance.
 
 ## Wallet (payout)
 
