@@ -1,7 +1,7 @@
 # Superteam Earn — MultiHopper Build & Route Challenge — submission draft
 
-> Status: DRAFT. Fill in the repo URL after the push to
-> https://github.com/oleksandrvovchek/nexora-pay, then paste into the form.
+> Status: DRAFT — ready to paste into the Superteam Earn form.
+> Repo: https://github.com/danielfox03/nexora-pay (public, commit a2b6e79)
 
 ## Short description (form field: "What are you building?")
 
@@ -61,9 +61,21 @@ Why we should be picked:
 
 ## Links
 
-- Repository: https://github.com/oleksandrvovchek/nexora-pay (public)
-- Demo: https://lid-countless-banjo.ngrok-free.dev (running now; devnet mode, demo flow)
+- Repository: https://github.com/danielfox03/nexora-pay (public)
+- Demo: https://nexa-demo-nexora.oleksandrvovchek03.workers.dev (live; devnet mode, demo flow)
+- Demo video script: DEMO_VIDEO_SCRIPT.md in repo (record against live URLs above)
+- Registered integration: MultiHopper devnet integration id 1456 (active), webhook id 697 (active)
+- Transaction evidence: devnet E2E transfer signatures + hop feed screenshots (attach at submission)
+
+## Traction / volume summary
+
+- Devnet integration active since 25.12; demo E2E green (invoice → fund → hop feed → completed).
+- Production (mainnet) volume: 0 — mainnet onboarding is the committed next step
+  (outreach engine: 16+ warm business leads; invoice flow offered as settlement rail).
 
 ## Wallet (payout)
 
-5Lk3...KE7V (set in Superteam Earn profile)
+⚠️ PENDING OWNER CONFIRMATION — two candidates on record:
+- DECISIONS.md (Superteam GO): Eh1J8Cv2tnTGvJbGVmYgfe1M6vYSnsp3pKi9htkPkCF8 + oleksandrvovchek03@gmail.com
+- Old SUBMISSION draft: 5Lk3...KE7V
+Do not paste either into the form until the owner confirms.
