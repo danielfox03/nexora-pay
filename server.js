@@ -253,6 +253,8 @@ const server = http.createServer(async (req, res) => {
       if (['funded', 'processing', 'completed', 'funding'].includes(inv.status)) {
         return json(res, 409, { error: 'invoice already ' + inv.status });
       }
+      // Capture BEFORE updateInvoice: it mutates the same live object.
+      const prevStatus = inv.status;
       updateInvoice(inv.id, { status: 'funding' });
 
       if (config.demo) {
@@ -265,17 +267,33 @@ const server = http.createServer(async (req, res) => {
       }
 
       const wallet = await loadWallet();
-      if (!wallet) return json(res, 500, { error: 'no wallet configured (NEXORA_WALLET_SECRET_B58)' });
-      if (!inv.mhTransferId) return json(res, 409, { error: 'invoice has no MultiHopper transfer id' });
+      if (!wallet) {
+        updateInvoice(inv.id, { status: prevStatus });
+        return json(res, 500, { error: 'no wallet configured (NEXORA_WALLET_SECRET_B58)' });
+      }
+      if (!inv.mhTransferId) {
+        updateInvoice(inv.id, { status: prevStatus });
+        return json(res, 409, { error: 'invoice has no MultiHopper transfer id' });
+      }
 
       const log = (m) => {
         console.log(m);
         pushEvent(inv.id, 'nexora.flow', m);
       };
-      const out = await runTransferFlow({ transferId: inv.mhTransferId, keypair: wallet, log });
-      pushEvent(inv.id, 'nexora.funded', out);
-      updateInvoice(inv.id, { status: 'funded', flow: out });
-      return json(res, 200, { invoice: getInvoice(inv.id), flow: out });
+      try {
+        const out = await runTransferFlow({ transferId: inv.mhTransferId, keypair: wallet, log });
+        pushEvent(inv.id, 'nexora.funded', out);
+        updateInvoice(inv.id, { status: 'funded', flow: out });
+        return json(res, 200, { invoice: getInvoice(inv.id), flow: out });
+      } catch (e) {
+        // Roll back so the invoice stays retryable instead of stuck in
+        // 'funding' forever (a failed broadcast must not lock the record).
+        const msg = String((e && e.message) || e);
+        pushEvent(inv.id, 'nexora.fund_failed', msg.slice(0, 500));
+        updateInvoice(inv.id, { status: prevStatus });
+        console.error('[fund] failed for', inv.id + ':', msg);
+        return json(res, 502, { error: 'fund flow failed: ' + msg.slice(0, 500) });
+      }
     }
 
     // --- list invoices ---
