@@ -61,6 +61,18 @@ Open <http://localhost:8901> — create a USDC invoice, fund it, watch the hop f
 | `POST /api/webhook` | MultiHopper webhook receiver (HMAC-verified) |
 | `GET /api/usage` | MultiHopper usage passthrough |
 
+## Tests
+
+```bash
+npm test
+```
+
+16 unit tests (Node's built-in `node:test`, zero new dependencies): base58 codec
+(cross-checked against the independent `bs58` package), wallet secret layouts
+(64-byte `[seed|pubkey]` and 65-byte `[seed|x|flag]`), webhook HMAC signature
+verification, and prepared-tx bundle extraction (both payload shapes from the
+MultiHopper docs, plus null-safety).
+
 ## Scripts
 
 | Script | Purpose |
