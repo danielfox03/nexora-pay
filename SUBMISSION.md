@@ -97,7 +97,6 @@ Why we should be picked:
 
 ## Wallet (payout)
 
-⚠️ PENDING OWNER CONFIRMATION — two candidates on record:
-- DECISIONS.md (Superteam GO): Eh1J8Cv2tnTGvJbGVmYgfe1M6vYSnsp3pKi9htkPkCF8 + oleksandrvovchek03@gmail.com
-- Old SUBMISSION draft: 5Lk3...KE7V
-Do not paste either into the form until the owner confirms.
+Confirmed by owner 31.12: CRGcEzcfEynqR4o5JDA5SnVsfNzKXgr1dQzqw18p11Fx
+(valid Solana address, Superteam pays USDC on Solana).
+Paste into the Superteam form payment fields only — never in public text.
