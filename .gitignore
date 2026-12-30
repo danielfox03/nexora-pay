@@ -4,6 +4,8 @@ node_modules/
 data/
 *.log
 .DS_Store
+# EVM dashboard identity (secret key for MultiHopper signup) — never commit
+.evm_identity.json
 # one-off devnet funding probes (debug helpers, not part of the product)
 scripts/faucet_*.mjs
 scripts/probe_*.js
