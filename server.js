@@ -154,6 +154,7 @@ const server = http.createServer(async (req, res) => {
         amountRaw: b.amountRaw,
         tokenDecimals: b.tokenDecimals,
         hops: b.hops,
+        tokenPriceUsd: b.tokenPriceUsd,
       });
       return json(res, 200, est);
     }
@@ -193,6 +194,7 @@ const server = http.createServer(async (req, res) => {
             amountRaw: b.amountRaw,
             tokenDecimals: b.tokenDecimals,
             hops: b.hops,
+            tokenPriceUsd: b.tokenPriceUsd,
           });
           pushEvent(inv.id, 'nexora.quote', estimate);
         } catch (e) {
