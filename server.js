@@ -14,6 +14,16 @@ import { load, createInvoice, getInvoice, listInvoices, updateInvoice, pushEvent
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
 
+// Known stablecoin mints → USD price override for fee estimation.
+// MultiHopper returns MH_010 when a mint has no resolvable price pool
+// (e.g. devnet USDC); the API documents `tokenPriceUsd` as the override.
+const STABLE_PRICE_USD = {
+  EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: 1, // USDC
+  Es9vMFrzaCERmJfrF4H2FYD4KCoNkY1kvMc7Wjj3UjBq: 1, // USDT
+};
+const priceOverrideFor = (mint, explicit) =>
+  explicit ?? STABLE_PRICE_USD[mint];
+
 load();
 
 // ---------- helpers ----------
@@ -154,7 +164,7 @@ const server = http.createServer(async (req, res) => {
         amountRaw: b.amountRaw,
         tokenDecimals: b.tokenDecimals,
         hops: b.hops,
-        tokenPriceUsd: b.tokenPriceUsd,
+        tokenPriceUsd: priceOverrideFor(b.tokenMint, b.tokenPriceUsd),
       });
       return json(res, 200, est);
     }
@@ -194,7 +204,7 @@ const server = http.createServer(async (req, res) => {
             amountRaw: b.amountRaw,
             tokenDecimals: b.tokenDecimals,
             hops: b.hops,
-            tokenPriceUsd: b.tokenPriceUsd,
+            tokenPriceUsd: priceOverrideFor(b.tokenMint, b.tokenPriceUsd),
           });
           pushEvent(inv.id, 'nexora.quote', estimate);
         } catch (e) {
