@@ -54,19 +54,19 @@ Proof of progress:
   → completed; demo mode simulates signing & broadcast and is labelled as
   such in the invoice event log).
 - Wallet signing self-test green (sign + verify roundtrip on a real keypair).
-- Unit test suite: `npm test` — 19 tests, zero new dependencies
+- Unit test suite: `npm test` — 20 tests, zero new dependencies
   (base58 codec cross-checked against `bs58`, wallet 64/65-byte secret
   layouts, webhook HMAC verification, prepared-bundle extraction incl. a
-  null-safety fix found by the tests).
+  null-safety fix and a `{base64}`-entry regression found by the tests).
 
 Why we should be picked:
 
-- We implemented the *full* API surface a real product needs — not just a
-  quote call: ordered broadcast semantics, webhook verification, resumption,
-  usage and fee data.
+- We implemented the full API surface a real product needs: ordered
+  broadcast semantics, webhook verification, resumption, usage and fee data.
 - It is deployable on day one: `npm install && node server.js`.
 - We are committed to driving real mainnet volume: a production `mh_live_` key is already
-  issued and verified on mainnet, we have an operating
+  issued and verified on mainnet (EVM-registered; Solana-wallet registration is the
+  next step), we have an operating
   outreach engine (16+ warm business leads with delivered SEO audits, a
   Telegram channel publishing the offer) and Nexora Pay's invoice flow is the
   payment rail we will offer them for stablecoin settlement.
@@ -75,7 +75,8 @@ Why we should be picked:
 
 - Repository: https://github.com/danielfox03/nexora-pay (public)
 - Demo: https://nexa-demo-nexora.oleksandrvovchek03.workers.dev (live; devnet mode, demo flow)
-- Demo video script: DEMO_VIDEO_SCRIPT.md in repo (record against live URLs above)
+- Demo video (2:26, 1080p, voiceover + muxed):
+  https://github.com/danielfox03/nexora-pay/releases/download/demo-video-v1/nexora_pay_demo_v1.mp4
 - Registered integrations: MultiHopper devnet integration id 1456 (active), webhook id 697 (active);
   MultiHopper mainnet integration id 242 (active, EVM-registered, live key verified)
 - Transaction evidence: MultiHopper transfer id 2166 (support bundle NKHQ-2166-3737) + devnet
