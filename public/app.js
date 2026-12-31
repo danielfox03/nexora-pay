@@ -144,7 +144,9 @@ $('fundBtn').addEventListener('click', async () => {
   if (!currentInvoiceId) return;
   $('fundBtn').disabled = true;
   addEvent('Funding: prepare → sign → broadcast → confirm…');
-  const { status, json } = await api(`/api/invoices/${currentInvoiceId}/fund`);
+  // api() only sends POST when a body is present — pass {} so fund is POST
+  // (server.js gates the fund route on method === 'POST'; a bare call would GET → 404).
+  const { status, json } = await api(`/api/invoices/${currentInvoiceId}/fund`, {});
   if (status === 200) {
     addEvent('Funding submitted — MultiHopper is driving the transfer', 'ok');
     if (json.invoice) renderInvoice(json.invoice);
