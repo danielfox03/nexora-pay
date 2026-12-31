@@ -3,7 +3,15 @@
 // under preparedTxs (endpoint card); extractPrepared must accept both shapes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractPrepared } from '../lib/flow.js';
+import { extractPrepared, txB64 } from '../lib/flow.js';
+
+test('txB64 accepts string and {base64} entry shapes (regression: sessionInitTxs)', () => {
+  assert.equal(txB64('s1-b64'), 's1-b64');
+  assert.equal(txB64({ base64: 's2-b64' }), 's2-b64');
+  assert.equal(txB64(null), null);
+  assert.equal(txB64({}), null);
+  assert.equal(txB64(undefined), null);
+});
 
 test('top-level shape (quickstart)', () => {
   const p = extractPrepared({
